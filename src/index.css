@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-light: #ffffff;
+  --color-dark: #171717;
+}
+
+.accent-text {
+  @apply text-slate-600;
+}
+
+body {
+  font-family:
+    "IBM Plex Mono",
+    "Inter Variable",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    "Noto Color Emoji";
+  color: var(--color-dark);
+  background: var(--color-light);
+}
+
+/* Accessibility Settings */
+[data-text-size="small"] {
+  font-size: 14px;
+}
+
+[data-text-size="medium"] {
+  font-size: 16px;
+}
+
+[data-text-size="large"] {
+  font-size: 18px;
+}
+
+[data-text-size="extra-large"] {
+  font-size: 20px;
+}
+
+[data-bold-text="true"] * {
+  font-weight: 600 !important;
+}
+
+[data-high-contrast="true"] {
+  --color-light: #ffffff;
+  --color-dark: #000000;
+}
+
+[data-high-contrast="true"] .text-gray-500 {
+  @apply text-gray-800;
+}
+
+[data-high-contrast="true"] .text-gray-600 {
+  @apply text-gray-900;
+}
+
+[data-high-contrast="true"] .bg-gray-50 {
+  @apply bg-white;
+}
+
+[data-high-contrast="true"] .bg-gray-100 {
+  @apply bg-gray-200;
+}
+
+[data-high-contrast="true"] .border-gray-200 {
+  @apply border-gray-400;
+}
+
+[data-reduced-motion="true"] * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* only use this to update the style of the auth input fields. use a different class for all other input fields */
+.auth-input-field {
+  @apply w-full px-4 py-3 rounded-container bg-white border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow shadow-sm hover:shadow;
+}
+
+/* only use this to update the style of the auth buttons. use the button class for all other buttons */
+.auth-button {
+  @apply w-full px-4 py-3 rounded bg-primary text-white font-semibold hover:bg-primary-hover transition-colors shadow-sm hover:shadow disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Sign out button styling */
+.sign-out-button {
+  background-color: #D9534F;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.sign-out-button:hover {
+  background-color: #C9302C;
+}
+
+/* BlockNote editor styling */
+.bn-container {
+  @apply bg-white;
+}
+
+.bn-editor {
+  @apply text-gray-900;
+  font-family: "IBM Plex Mono", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+.bn-block-content {
+  @apply text-gray-900;
+}
+
+/* Focus styles for better accessibility */
+.bn-editor:focus-within {
+  @apply outline-none;
+}
+
+/* Placeholder styling */
+.bn-block-content[data-placeholder]:before {
+  @apply text-gray-400;
+}
+
+/* Selection styling */
+.ProseMirror-selectednode {
+  @apply outline-2 outline-blue-500 outline-offset-2;
+}
+
+/* Collaboration cursor styling */
+.collaboration-cursor__caret {
+  border-left: 1px solid #0ea5e9;
+  border-right: 1px solid #0ea5e9;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-cursor__label {
+  background-color: #0ea5e9;
+  border-radius: 3px 3px 3px 0;
+  color: #fff;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  left: -1px;
+  line-height: normal;
+  padding: 0.1rem 0.3rem;
+  position: absolute;
+  top: -1.4em;
+  user-select: none;
+  white-space: nowrap;
+}
